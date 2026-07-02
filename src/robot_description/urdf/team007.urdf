@@ -1,0 +1,316 @@
+<?xml version="1.0"?>
+<robot name="team007">
+
+  <!-- ================= BASE FOOTPRINT ================= -->
+
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- ================= BASE LINK ================= -->
+
+  <link name="base_link">
+
+    <!-- VISUAL -->
+    <visual>
+      <origin xyz="0 0 0.1475" rpy="0 0 0"/>
+
+      <geometry>
+        <box size="0.45 0.5 0.125"/>
+      </geometry>
+
+      <material name="blue">
+        <color rgba="0 0 1 1"/>
+      </material>
+    </visual>
+
+    <!-- COLLISION -->
+    <collision>
+      <origin xyz="0 0 0.1475" rpy="0 0 0"/>
+
+      <geometry>
+        <box size="0.45 0.5 0.125"/>
+      </geometry>
+    </collision>
+
+    <!-- INERTIAL -->
+    <inertial>
+      <origin xyz="0 0 0.1475" rpy="0 0 0"/>
+
+      <mass value="25.8"/>
+
+      <inertia
+        ixx="0.591"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.495"
+        iyz="0.0"
+        izz="1.022"/>
+    </inertial>
+
+  </link>
+
+
+  <!-- ================= LEFT WHEEL ================= -->
+
+  <link name="left_wheel_link">
+
+    <!-- VISUAL -->
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.06" length="0.04"/>
+      </geometry>
+    </visual>
+
+    <!-- COLLISION -->
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.06" length="0.04"/>
+      </geometry>
+    </collision>
+
+    <!-- INERTIAL -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <mass value="0.56"/>
+
+      <inertia
+        ixx="0.000597"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.001008"
+        iyz="0.0"
+        izz="0.000597"/>
+    </inertial>
+
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+
+    <origin xyz="0 0.205 0.06" rpy="0 0 0"/>
+
+    <axis xyz="0 1 0"/>
+  </joint>
+
+
+  <!-- ================= RIGHT WHEEL ================= -->
+
+  <link name="right_wheel_link">
+
+    <!-- VISUAL -->
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.06" length="0.04"/>
+      </geometry>
+    </visual>
+
+    <!-- COLLISION -->
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.06" length="0.04"/>
+      </geometry>
+    </collision>
+
+    <!-- INERTIAL -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <mass value="0.56"/>
+
+      <inertia
+        ixx="0.000597"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.001008"
+        iyz="0.0"
+        izz="0.000597"/>
+    </inertial>
+
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+
+    <origin xyz="0 -0.205 0.06" rpy="0 0 0"/>
+
+    <axis xyz="0 1 0"/>
+  </joint>
+
+
+  <!-- ================= FRONT CASTOR ================= -->
+
+  <link name="castor_wheel_front">
+
+    <!-- VISUAL -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <geometry>
+        <sphere radius="0.02"/>
+      </geometry>
+    </visual>
+
+    <!-- COLLISION -->
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <geometry>
+        <sphere radius="0.02"/>
+      </geometry>
+    </collision>
+
+    <!-- INERTIAL -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <mass value="0.04"/>
+
+      <inertia
+        ixx="0.0000064"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.0000064"
+        iyz="0.0"
+        izz="0.0000064"/>
+    </inertial>
+
+  </link>
+
+  <joint name="castor_wheel_front_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="castor_wheel_front"/>
+
+    <origin xyz="0.205 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- ================= BACK CASTOR ================= -->
+
+  <link name="castor_wheel_back">
+
+    <!-- VISUAL -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <geometry>
+        <sphere radius="0.02"/>
+      </geometry>
+    </visual>
+
+    <!-- COLLISION -->
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <geometry>
+        <sphere radius="0.02"/>
+      </geometry>
+    </collision>
+
+    <!-- INERTIAL -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <mass value="0.04"/>
+
+      <inertia
+        ixx="0.0000064"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.0000064"
+        iyz="0.0"
+        izz="0.0000064"/>
+    </inertial>
+
+  </link>
+
+  <joint name="castor_wheel_back_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="castor_wheel_back"/>
+
+    <origin xyz="-0.205 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- ================= LIDAR ================= -->
+
+  <link name="laser">
+
+    <!-- VISUAL -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.03" length="0.035"/>
+      </geometry>
+    </visual>
+
+    <!-- INERTIAL -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <mass value="0.2"/>
+
+      <inertia
+        ixx="0.00005"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00005"
+        iyz="0.0"
+        izz="0.00005"/>
+    </inertial>
+
+  </link>
+
+  <joint name="laser_joint" type="fixed">
+  <parent link="base_link"/>
+  <child link="laser"/>
+  <origin xyz="0.1 0.0 0.2" rpy="0 0 3.14159"/>
+</joint>
+
+
+  <!-- ================= IMU ================= -->
+
+  <link name="imu_link">
+
+    <!-- INERTIAL -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+
+      <mass value="0.05"/>
+
+      <inertia
+        ixx="0.000001"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.000001"
+        iyz="0.0"
+        izz="0.000001"/>
+    </inertial>
+
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+
+    <origin xyz="0 0 0.12" rpy="0 0 0"/>
+  </joint>
+
+</robot>
